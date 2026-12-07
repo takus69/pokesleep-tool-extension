@@ -227,6 +227,7 @@ describe("ranking shared-storage contract with the pinned upstream tool", () => 
       "pityProc",
       "recipeBonus",
       "recipeLevel",
+      "recipeUsage",
       "recoveryBonusCount",
       "sleepScore",
       "tapFrequencyAsleep",

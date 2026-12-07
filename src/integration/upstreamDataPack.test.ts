@@ -28,6 +28,37 @@ describe("upstream data pack", () => {
     applyUpstreamDataPack(baseline, "bundled", 0);
   });
 
+  it("accepts confirmed Hisui forms and skill week while rejecting unknown forms and skills", () => {
+    for (const name of ["Growlithe (Hisui)", "Arcanine (Hisui)"]) {
+      const row = pokemonJson.find((item) => item.name === name);
+      expect(baseline.pokemon.find((item) => item.name === name)).toMatchObject(
+        {
+          form: "Hisui",
+          skill: "Skillful Help S",
+          specialty: "Skills",
+        },
+      );
+      expect(row?.frequency).toBeGreaterThan(0);
+      expect(row?.skillRate).toBeGreaterThan(0);
+      for (const change of [{ form: "FutureForm" }, { skill: "FutureSkill" }]) {
+        const pack = validateUpstreamDataPack(
+          pokemonJson.map((item) =>
+            item.name === name ? { ...item, ...change } : item,
+          ),
+          eventJson,
+        );
+        expect(pack.pokemon.some((item) => item.name === name)).toBe(false);
+        expect(pack.issues).toContainEqual(expect.objectContaining({ name }));
+      }
+    }
+    expect(
+      baseline.bonus.find((item) => item.name === "super skill week part 4"),
+    ).toMatchObject({
+      target: { specialty: "Skills" },
+      effects: { skillTrigger: 1.5, skillLevel: 3 },
+    });
+  });
+
   it("accepts and applies the synchronized upstream data", () => {
     expect(baseline.issues).toEqual([]);
     expect(baseline.pokemon).toHaveLength(pokemonJson.length - 1);

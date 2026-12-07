@@ -83,6 +83,8 @@ describe("ranking detail preview contract with upstream UI", () => {
     "Mismagius",
     "Cottonee",
     "Whimsicott",
+    "Growlithe (Hisui)",
+    "Arcanine (Hisui)",
   ])("renders all three pinned upstream detail views for %s without saving", (pokemonName) => {
     const before = storageSnapshot();
     const iv = new PokemonIv({ pokemonName, level: 30 });

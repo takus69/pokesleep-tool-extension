@@ -1,5 +1,7 @@
 import PokemonIv from "@upstream/util/PokemonIv";
-import PokemonStrength from "@upstream/util/PokemonStrength";
+import PokemonStrength, {
+  calculateBerryBurstStrength,
+} from "@upstream/util/PokemonStrength";
 import { createStrengthParameter } from "@upstream/util/StrengthParameter";
 import { describe, expect, it } from "vitest";
 import { calculateUpstreamPokemonStrength } from "./UpstreamPokemonCalculation";
@@ -15,6 +17,8 @@ describe("calculateUpstreamPokemonStrength", () => {
     "Mismagius",
     "Cottonee",
     "Whimsicott",
+    "Growlithe (Hisui)",
+    "Arcanine (Hisui)",
   ])("projects the official calculation for %s without changing its values", (pokemonName) => {
     const iv = new PokemonIv({ pokemonName, level: 30 });
     const parameter = createStrengthParameter({ level: 0 });
@@ -30,6 +34,69 @@ describe("calculateUpstreamPokemonStrength", () => {
       ingStrength: official.ingStrength,
       skillCount: official.skillCount,
     });
+  });
+
+  it("calculates confirmed Hisui skill boosts using the skill week event", () => {
+    for (const pokemonName of ["Growlithe (Hisui)", "Arcanine (Hisui)"]) {
+      const iv = new PokemonIv({ pokemonName, level: 60, skillLevel: 1 });
+      const ordinary = new PokemonStrength(
+        iv,
+        createStrengthParameter({}),
+      ).calculate();
+      const parameter = createStrengthParameter({
+        event: "super skill week part 4",
+      });
+      const boosted = new PokemonStrength(iv, parameter).calculate();
+      expect(boosted.skillCount).toBeGreaterThan(ordinary.skillCount);
+      expect(boosted.skillValuePerTrigger).toBeGreaterThan(
+        ordinary.skillValuePerTrigger,
+      );
+      expect(calculateUpstreamPokemonStrength(iv, parameter).skillCount).toBe(
+        boosted.skillCount,
+      );
+      expect(Number.isFinite(boosted.totalStrength)).toBe(true);
+    }
+  });
+
+  it("uses official recipe usage and berry burst zone effects", () => {
+    const iv = new PokemonIv({ pokemonName: "Charizard", level: 60 });
+    const base = createStrengthParameter({});
+    const used = createStrengthParameter({
+      recipeUsage: { help: 100, draw: 100, plus: 100, magnet: 100 },
+    });
+    const ordinary = calculateUpstreamPokemonStrength(iv, base);
+    const result = calculateUpstreamPokemonStrength(iv, used);
+    expect(result.ingStrength).toBeGreaterThan(ordinary.ingStrength ?? 0);
+    expect(result.totalStrength).toBe(
+      new PokemonStrength(iv, used).calculate().totalStrength,
+    );
+    const burstIv = new PokemonIv({ pokemonName: "Sceptile", level: 60 });
+    const zoned = createStrengthParameter({});
+    zoned.berryZone.psychic = 24;
+    const team = {
+      species: 2,
+      members: [{ type: "psychic" as const, level: 60 }],
+    };
+    const normalBurst = calculateBerryBurstStrength(
+      burstIv,
+      team,
+      base,
+      1,
+      1,
+      "Berry Burst",
+    );
+    const zoneBurst = calculateBerryBurstStrength(
+      burstIv,
+      team,
+      zoned,
+      1,
+      1,
+      "Berry Burst",
+    );
+    expect(zoneBurst.members[1].total).toBeGreaterThan(
+      normalBurst.members[1].total,
+    );
+    expect(zoneBurst.members[0].total).toBe(normalBurst.members[0].total);
   });
 
   it("applies the psychic berry zone only to psychic Pokémon", () => {

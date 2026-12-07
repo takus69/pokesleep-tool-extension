@@ -20,6 +20,31 @@ describe("loadUpstreamRankingInputs", () => {
     window.location.hash = "";
   });
 
+  it("reads Hisui form and recipe usage without rewriting native storage", () => {
+    const iv = new PokemonIv({ pokemonName: "Arcanine (Hisui)", level: 60 });
+    expect(PokemonIv.deserialize(iv.serialize()).pokemon.name).toBe(
+      "Arcanine (Hisui)",
+    );
+    localStorage.setItem("PstIvState", JSON.stringify({ iv: iv.serialize() }));
+    saveStrengthParameter(
+      createStrengthParameter({
+        recipeBonus: 82,
+        recipeUsage: { help: 25, draw: 50, plus: 75, magnet: 100 },
+      }),
+    );
+    const before = { ...localStorage };
+    const loaded = loadUpstreamRankingInputs(true);
+    expect(loaded.state.pokemonIv.pokemon.name).toBe("Arcanine (Hisui)");
+    expect(loaded.state.parameter.recipeBonus).toBe(82);
+    expect(loaded.state.parameter.recipeUsage).toEqual({
+      help: 25,
+      draw: 50,
+      plus: 75,
+      magnet: 100,
+    });
+    expect({ ...localStorage }).toEqual(before);
+  });
+
   it("reads mint, favorite attributes and fractional periods without rewriting storage", () => {
     const iv = new PokemonIv({
       pokemonName: "Whimsicott",

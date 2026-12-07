@@ -55,11 +55,13 @@ const supportedSkills = new Set([
   "Berry Burst (Draco Meteor)",
   "Berry Zone (Psystrike)",
   "Cooking Advance S (Mystical Fire)",
+  "Skillful Help S",
 ]);
 const supportedForms = new Set([
   undefined,
   "Halloween",
   "Halloween2",
+  "Hisui",
   "Holiday",
   "Alola",
   "Paldea",
