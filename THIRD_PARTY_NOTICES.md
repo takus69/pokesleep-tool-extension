@@ -3,7 +3,7 @@
 本リポジトリは `nitoyon/pokesleep-tool` を固定commitのGit submoduleとして参照し、必要な型、計算部品、データ、React/MUI画面部品を配布用bundleへ含めます。上流READMEと独立した `LICENSE.md` にMITライセンスが記載されています。上流の著作権表示・許諾本文に関する確認状況は [ライセンス監査](docs/license-audit.md) に記載します。
 
 - Upstream: https://github.com/nitoyon/pokesleep-tool
-- Pinned commit: `810edfaaa2fa4ddb8b3a80f2a0d12b1b065d1975`
+- Pinned commit: `072c27baae610db4abda773a28ed12f144efdf47`
 - Upstream license statement: `README.md` の `## License` に `MIT`
 - Separate upstream LICENSE file: `LICENSE.md`（Copyright (c) 2023-2026 nitoyon）。本文は下記に収録。
 - Imported paths: `src/data`、`src/i18n`、`src/util`、`src/ui/IvCalc`、`src/ui/common`、`src/ui/Resources` の利用部分。上流ファイル自体への変更なし。拡張のbuild設定で未使用の `src/util/Firebase/Auth.ts` の副作用を除去し、認証SDKを配布bundleへ含めない。

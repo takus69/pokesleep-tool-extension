@@ -1,5 +1,11 @@
 # ストア公開・リリース手順
 
+## 0.3.4公開準備
+
+2026-12-07、利用者よりChrome/Edge両方のunpacked受入完了と公開手続き開始の指示を受領。受入対象はdecd865（0.3.4）。固定上流072c27baae610db4abda773a28ed12f144efdf47。追加権限なし。ヒスイガーディ・ウインディ、おてつだいカバーS、スキルウィーク第4弾、料理使用率・きのみゾーン計算の互換性更新。
+
+実装・受入は[Issue #110](https://github.com/takus69/pokesleep-tool-extension/issues/110)。npm run verify成功（316テスト）。公開タグとZIPはレビュー済みmain commitから確定し、両ストアへ同じZIPを提出する。公開確認までREADMEは0.3.3を維持する。
+
 ## 0.3.3公開の記録
 
 固定上流は `810edfaaa2fa4ddb8b3a80f2a0d12b1b065d1975`。モンメン・エルフーン、ナッツと新イベントの互換性修正。追加権限なし。提出用更新説明は `docs/store-listing.md`。
@@ -110,3 +116,5 @@ WindowsのChrome・Edgeは利用者による受入確認済みです。macOSは�
 ## 緊急修正
 
 公開版の緊急修正は `main` から `hotfix/` ブランチを作り、`main`向けPRに`Closes #<番号>`を記載して反映します。PATCH版として検証・タグ・提出した後、修正を `develop` へ戻します。
+
+0.3.4のタグ・ZIP・提出・公開結果は [Issue #111](https://github.com/takus69/pokesleep-tool-extension/issues/111) で追跡する。
