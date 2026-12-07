@@ -23,6 +23,11 @@ it("decodes the pinned source as data, including both new Pokémon and forms", (
     parsed,
     pokemon as Parameters<typeof validateUpstreamPokemonIcons>[1],
   );
+  for (const id of [58, 59]) {
+    const formId = id + (13 << 12);
+    expect(icons[formId]).toBeDefined();
+    expect(validated[formId]).toEqual(icons[formId]);
+  }
   expect(validated[590]).toEqual(icons[590]);
   expect(validated[591]).toEqual(icons[591]);
   expect(Object.keys(validated).length).toBeGreaterThan(100);
