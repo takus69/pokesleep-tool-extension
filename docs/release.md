@@ -1,5 +1,13 @@
 # ストア公開・リリース手順
 
+## 0.3.5公開準備
+
+2026-12-09、利用者から手動確認・PRレビュー完了の回答とPR #117のマージ、公開準備の指示を受領。受入対象c353e5d、develop ca52247。i18next 26.3.4、Vitest 4.1.12、Vite 6.4.6と間接依存の監査修正。固定上流は072c27baae610db4abda773a28ed12f144efdf47、追加権限なし。
+
+npm run verify成功（317テスト）、全依存audit 0件、クリーンnpm ci/build成功、Verify #98成功。受入content.js SHA-256: 58466e8d5fa5fb273000e9e905174065a6f083817fb1bb9a78d766b07307ff73。コード修正は#94、タグ・両ストア共通ZIP・公開作業は[Issue #118](https://github.com/takus69/pokesleep-tool-extension/issues/118)で追跡。正式ZIPはリリースPRのaccepted main commitから作成する。既存0.3.4タグ・ZIPは維持する。
+
+提出説明はdocs/store-listing.mdの0.3.5欄。Web上の提出・公開確認は利用者が担当する。0.3.4のEdge Add-ons掲載版は2026-12-09確認で0.3.3のため、0.3.5の両ストア公開版を個別に確認する。READMEの公開版更新は実際の公開確認後に行う。
+
 ## 0.3.4公開の記録
 
 2026-12-07、利用者よりChrome/Edge両方のunpacked受入完了と公開手続き開始の指示を受領。受入対象はdecd865（0.3.4）。固定上流072c27baae610db4abda773a28ed12f144efdf47。追加権限なし。ヒスイガーディ・ウインディ、おてつだいカバーS、スキルウィーク第4弾、料理使用率・きのみゾーン計算の互換性更新。
