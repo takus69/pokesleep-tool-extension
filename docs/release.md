@@ -1,10 +1,20 @@
 # ストア公開・リリース手順
 
-## 0.3.4公開準備
+## 0.3.4公開の記録
 
 2026-12-07、利用者よりChrome/Edge両方のunpacked受入完了と公開手続き開始の指示を受領。受入対象はdecd865（0.3.4）。固定上流072c27baae610db4abda773a28ed12f144efdf47。追加権限なし。ヒスイガーディ・ウインディ、おてつだいカバーS、スキルウィーク第4弾、料理使用率・きのみゾーン計算の互換性更新。
 
-実装・受入は[Issue #110](https://github.com/takus69/pokesleep-tool-extension/issues/110)。npm run verify成功（316テスト）。公開タグとZIPはレビュー済みmain commitから確定し、両ストアへ同じZIPを提出する。公開確認までREADMEは0.3.3を維持する。
+実装・受入は[Issue #110](https://github.com/takus69/pokesleep-tool-extension/issues/110)。npm run verify成功（316テスト）。公開タグとZIPはレビュー済みmain commitから確定した。2026-12-08、利用者よりストア公開済みの報告を受領。日付は報告受領日。ストア管理画面・掲載版の独立確認、ストア版の起動・更新配信の追加確認は未記録。
+
+- リリースPR: [#113](https://github.com/takus69/pokesleep-tool-extension/pull/113)
+- 注釈付きタグ: v0.3.4、main commit: 9cc302f75ae37cd50e9f7d53b149c928c8372f38
+- 両ストア共通ZIP: pokesleep-tool-extension-v0.3.4.zip（552609 bytes）
+- ZIP SHA-256: 713dee486497c4ddeee71239b8c59c76e2fc6f6eced39daf9bb9fff3c3cde2d4
+- タグからnpm ci/build成功、受入content.js一致、全10ファイル・ライセンス照合、GitHub添付後のダウンロード一致。
+- GitHub Release: [v0.3.4](https://github.com/takus69/pokesleep-tool-extension/releases/tag/v0.3.4)
+- 公開結果: [Issue #111](https://github.com/takus69/pokesleep-tool-extension/issues/111)。依存監査は#94、自動同期は#95で継続。
+
+同日、リモートdevelopが7e22cc3へ復元済みで、mainとファイル内容が一致しmainの祖先であることを確認。既存タグ・配布ZIPは維持する。
 
 ## 0.3.3公開の記録
 
