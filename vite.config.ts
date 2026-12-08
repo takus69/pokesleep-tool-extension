@@ -1,7 +1,8 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import react from "@vitejs/plugin-react";
-import { defineConfig, normalizePath } from "vite";
+import { normalizePath } from "vite";
+import { defineConfig } from "vitest/config";
 import { bundledPackageLicenses } from "./scripts/bundled-package-licenses.mjs";
 
 export default defineConfig({
