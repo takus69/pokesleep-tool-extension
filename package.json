@@ -1,6 +1,6 @@
 {
   "name": "pokesleep-tool-extension",
-  "version": "0.3.4",
+  "version": "0.3.5",
   "private": true,
   "type": "module",
   "dependencies": {
@@ -10,7 +10,7 @@
     "@mui/material": "^7.3.2",
     "@react-spring/web": "^10.0.3",
     "@use-gesture/react": "^10.3.1",
-    "i18next": "^25.5.3",
+    "i18next": "26.3.4",
     "react": "19.1.1",
     "react-dom": "19.1.1",
     "react-i18next": "^16.0.0"
@@ -36,8 +36,13 @@
     "firebase": "12.4.0",
     "jsdom": "26.1.0",
     "typescript": "^5.9.2",
-    "vite": "6.4.3",
-    "vitest": "3.2.7",
+    "vite": "6.4.6",
+    "vitest": "4.1.12",
     "yaml": "2.9.1"
+  },
+  "overrides": {
+    "@firebase/firestore": {
+      "@grpc/grpc-js": "1.13.6"
+    }
   }
 }
