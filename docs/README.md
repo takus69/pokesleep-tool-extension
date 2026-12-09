@@ -10,6 +10,7 @@
 
 - [アーキテクチャ](architecture.md)
 - [元ツール連携・互換性仕様](upstream-integration.md)
+- [全ポケモン比較の設計](design/all-pokemon-ranking.md)
 - [ランキング機能の外部仕様](design/ranking-feature.md)
 - [上流データの自動反映](design/upstream-data-refresh.md)
 - [上流互換性更新 #95](design/upstream-compatibility-95.md)

@@ -36,7 +36,8 @@ export type RankingScenarioPurpose =
   | "berry"
   | "ingredient"
   | "skill"
-  | "field";
+  | "field"
+  | "all";
 export type RankingScenarioMetric =
   | "specificIngredientCount"
   | "ingredientStrength"
@@ -71,6 +72,7 @@ export interface RankingScenarioConfig {
   nature: Nature;
   subSkills: SubSkillList;
   ingredientPattern: IngredientType;
+  ingredientSelection?: "same" | "all";
   mythIng1?: IngredientName;
   mythIng2?: IngredientName;
   mythIng3?: IngredientName;
@@ -133,6 +135,7 @@ export const rankingScenarioMetrics: Record<
   ingredient: ["specificIngredientCount", "ingredientStrength"],
   skill: ["skillCount"],
   field: ["berryStrength", "totalStrength"],
+  all: ["berryStrength", "ingredientStrength", "skillCount", "totalStrength"],
 };
 
 /** Preserve the shared environment while disabling legacy individual transforms. */
@@ -257,7 +260,9 @@ function compatible(pokemon: PokemonData, nature: Nature): boolean {
 
 function patterns(pokemon: PokemonData, config: RankingScenarioConfig) {
   const all =
-    config.purpose === "ingredients" || config.purpose === "ingredient";
+    config.purpose === "ingredients" ||
+    config.purpose === "ingredient" ||
+    (config.purpose === "all" && config.ingredientSelection === "all");
   if (pokemon.mythIng !== undefined) {
     if (config.purpose === "traits")
       return [
@@ -273,7 +278,11 @@ function patterns(pokemon: PokemonData, config: RankingScenarioConfig) {
         },
       ];
     const mythical = generateMythicalPatterns(pokemon);
-    if (config.purpose === "ingredients" || config.mythical === "all")
+    if (
+      config.purpose === "all"
+        ? all
+        : config.purpose === "ingredients" || config.mythical === "all"
+    )
       return mythical;
     return mythical.filter(
       (p) =>
@@ -283,7 +292,14 @@ function patterns(pokemon: PokemonData, config: RankingScenarioConfig) {
   }
   return all
     ? generateNormalPatterns(pokemon)
-    : [{ props: { ingredient: config.ingredientPattern } }];
+    : [
+        {
+          props: {
+            ingredient:
+              config.purpose === "all" ? "AAA" : config.ingredientPattern,
+          },
+        },
+      ];
 }
 
 interface Candidate {

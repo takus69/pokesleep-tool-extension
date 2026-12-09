@@ -74,6 +74,10 @@
       }
     },
     "scenario": {
+      "purpose all": "比较所有宝可梦",
+      "mythical include": "包含",
+      "ingredient selection same": "仅AAA",
+      "ingredient selection all": "所有组合",
       "purpose": "目的",
       "purpose traits": "比较宝可梦的副技能与性格",
       "purpose ingredients": "比较宝可梦的食材组合",

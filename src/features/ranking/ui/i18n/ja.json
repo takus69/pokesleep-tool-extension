@@ -74,6 +74,10 @@
       }
     },
     "scenario": {
+      "purpose all": "全ポケモンを比較する",
+      "mythical include": "含める",
+      "ingredient selection same": "AAAのみ",
+      "ingredient selection all": "すべて",
       "purpose": "目的",
       "purpose traits": "ポケモンのサブスキル・性格を比較する",
       "purpose ingredients": "ポケモンの食材構成を比較する",

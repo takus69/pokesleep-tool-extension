@@ -74,6 +74,10 @@
       }
     },
     "scenario": {
+      "purpose all": "모든 포켓몬 비교",
+      "mythical include": "포함",
+      "ingredient selection same": "AAA만",
+      "ingredient selection all": "모든 구성",
       "purpose": "목적",
       "purpose traits": "포켓몬의 서브 스킬·성격 비교",
       "purpose ingredients": "포켓몬의 식재료 구성 비교",

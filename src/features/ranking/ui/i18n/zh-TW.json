@@ -74,6 +74,10 @@
       }
     },
     "scenario": {
+      "purpose all": "比較所有寶可夢",
+      "mythical include": "包含",
+      "ingredient selection same": "僅AAA",
+      "ingredient selection all": "所有組合",
       "purpose": "目的",
       "purpose traits": "比較寶可夢的副技能與性格",
       "purpose ingredients": "比較寶可夢的食材組合",
