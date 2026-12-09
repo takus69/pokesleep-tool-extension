@@ -37,7 +37,7 @@ Treat the pinned `vendor/pokesleep-tool` submodule as read-only official upstrea
 - Use small PDCA units: document the plan, inspect relevant code, implement narrowly, run the closest test, adjust, then run `npm run verify`.
 - Preserve user changes and avoid unrelated formatting.
 - Add contract tests for every adapter/schema change and behavioral tests for domain changes.
-- Before completion, test the unpacked `dist` extension in both Chrome and Edge when UI automation is available; otherwise document the manual gap.
+- Browser acceptance of the unpacked `dist` extension in Chrome and Edge is performed by the user (agreed 2026-12-10). Provide the verified build, target commit, and acceptance steps, then record the user-reported results on the issue. Do not repeat browser acceptance through UI automation unless the user requests it.
 - Commit only verified changes, one clear purpose per commit. Do not bypass hooks. Use Conventional Commit style.
 - When importing third-party code, record source repository, commit, original path, license, and material modifications in `THIRD_PARTY_NOTICES.md`.
 
