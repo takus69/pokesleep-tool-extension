@@ -8,7 +8,7 @@ import {
 } from "./upstream";
 
 describe("ranking engine integration", () => {
-  it("keeps all six externally visible purposes available", () => {
+  it("keeps all seven externally visible purposes available", () => {
     expect(rankingScenarioPurposes).toEqual([
       "traits",
       "ingredients",
@@ -16,6 +16,7 @@ describe("ranking engine integration", () => {
       "ingredient",
       "skill",
       "field",
+      "all",
     ]);
   });
 
