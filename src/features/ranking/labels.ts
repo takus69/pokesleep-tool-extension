@@ -7,6 +7,7 @@ export const purposeLabels: Record<RankingScenarioPurpose, string> = {
   ingredient: "食材要員を探す",
   skill: "スキル要員を探す",
   field: "マップに合うポケモンを探す",
+  all: "全ポケモンを比較する",
 };
 
 export const metricLabels: Record<RankingScenarioMetric, string> = {

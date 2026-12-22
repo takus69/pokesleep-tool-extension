@@ -57,7 +57,7 @@ describe("ranking scenario persistence", () => {
 
     expect(restored.purpose).toBe("traits");
     expect(restored.configs.traits.level).toBe(60);
-    expect(Object.keys(restored.configs)).toHaveLength(6);
+    expect(Object.keys(restored.configs)).toHaveLength(7);
   });
 
   it("keeps defaults usable when reading storage fails", () => {
@@ -83,4 +83,35 @@ describe("ranking scenario persistence", () => {
       saveRankingScenarioSettings(storage, createRankingScenarioSettings()),
     ).not.toThrow();
   });
+});
+
+it("adds all Pokemon defaults to old settings and preserves the new selectors", () => {
+  const old = decodeRankingScenarioSettings(
+    JSON.stringify({
+      version: 1,
+      purpose: "berry",
+      configs: { berry: { berry: "normal" } },
+    }),
+  );
+  expect(old.purpose).toBe("berry");
+  expect(old.configs.berry.berry).toBe("normal");
+  expect(old.configs.all.ingredientSelection).toBe("same");
+  old.purpose = "all";
+  old.configs.all.ingredientSelection = "all";
+  old.configs.all.mythical = "all";
+  const restored = decodeRankingScenarioSettings(
+    encodeRankingScenarioSettings(old),
+  );
+  expect(restored.purpose).toBe("all");
+  expect(restored.configs.all.ingredientSelection).toBe("all");
+  expect(restored.configs.all.mythical).toBe("all");
+  expect(
+    normalizeRankingScenarioConfig("all", {
+      ingredientSelection: "ABC",
+      mythical: "same",
+    }).ingredientSelection,
+  ).toBe("same");
+  expect(
+    normalizeRankingScenarioConfig("all", { mythical: "same" }).mythical,
+  ).toBe("all");
 });

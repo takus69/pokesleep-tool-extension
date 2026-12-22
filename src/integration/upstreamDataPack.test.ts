@@ -19,7 +19,6 @@ import {
 } from "./upstreamDataPack";
 
 const pokemonJson = synchronizedPokemonJson;
-
 describe("upstream data pack", () => {
   let baseline: ReturnType<typeof validateUpstreamDataPack>;
 

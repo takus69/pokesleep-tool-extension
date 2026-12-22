@@ -64,17 +64,21 @@ export function RankingOptionSummary({
   config: RankingScenarioConfig;
 }) {
   const { t } = useTranslation();
-  const fixedPattern = !["ingredients", "ingredient"].includes(config.purpose);
+  const fixedPattern = !["ingredients", "ingredient", "all"].includes(
+    config.purpose,
+  );
   const iv = rankingConfigIv(config);
   return (
     <Typography variant="body2" color="text.secondary">
       {`Lv ${config.level} · ${t("skill level")} ${config.skillLevel === "max" ? "MAX" : config.skillLevel} · ${t(ribbonLabels[config.ribbon])}`}
       {fixedPattern &&
         ` · ${iv.isMythical ? [iv.mythIng1, iv.mythIng2, iv.mythIng3].map((name) => t(`ingredients.${name}`)).join(" / ") : config.pokemonName ? iv.ingredient : config.ingredientPattern}`}
+      {config.purpose === "all" &&
+        ` · ${t(`ranking.scenario.ingredient selection ${config.ingredientSelection ?? "same"}`)}`}
       {config.purpose !== "traits" &&
         ` · ${t(`natures.${config.nature.name}`)} · ${iv.activeSubSkills.map((skill) => t(`subskill.${skill.name}`)).join(" / ") || t("none")}`}
       {!["traits", "ingredients"].includes(config.purpose) &&
-        ` · ${t(`ranking.scenario.mythical ${config.mythical}`)} · ${t("ranking.scenario.include unevolved")}: ${t(config.includeUnevolved ? "on" : "off")}`}
+        ` · ${t(`ranking.scenario.mythical ${config.purpose === "all" && config.mythical !== "exclude" ? "include" : config.mythical}`)} · ${t("ranking.scenario.include unevolved")}: ${t(config.includeUnevolved ? "on" : "off")}`}
     </Typography>
   );
 }
@@ -171,7 +175,7 @@ export default function RankingScenarioOptions({
               </div>
             </>
           )}
-          {!["ingredients", "ingredient"].includes(config.purpose) && (
+          {!["ingredients", "ingredient", "all"].includes(config.purpose) && (
             <div>
               <Typography variant="body2">
                 {t("ranking.ingredientRanking.ingredient configuration")}
@@ -209,6 +213,25 @@ export default function RankingScenarioOptions({
               )}
             </div>
           )}
+          {config.purpose === "all" && (
+            <TextField
+              select
+              size="small"
+              label={t("ranking.ingredientRanking.ingredient configuration")}
+              value={config.ingredientSelection ?? "same"}
+              onChange={(event) =>
+                update({
+                  ingredientSelection: event.target.value as "same" | "all",
+                })
+              }
+            >
+              {["same", "all"].map((value) => (
+                <MenuItem key={value} value={value}>
+                  {t(`ranking.scenario.ingredient selection ${value}`)}
+                </MenuItem>
+              ))}
+            </TextField>
+          )}
           {exploration && (
             <>
               <TextField
@@ -223,15 +246,22 @@ export default function RankingScenarioOptions({
                   })
                 }
               >
-                {["exclude", "same", "all"].map((value) => (
+                {(config.purpose === "all"
+                  ? ["exclude", "all"]
+                  : ["exclude", "same", "all"]
+                ).map((value) => (
                   <MenuItem key={value} value={value}>
-                    {t(`ranking.scenario.mythical ${value}`)}
+                    {t(
+                      `ranking.scenario.mythical ${config.purpose === "all" && value === "all" ? "include" : value}`,
+                    )}
                   </MenuItem>
                 ))}
               </TextField>
-              <Typography variant="caption" color="text.secondary">
-                {t("ranking.scenario.mythical note")}
-              </Typography>
+              {config.purpose !== "all" && (
+                <Typography variant="caption" color="text.secondary">
+                  {t("ranking.scenario.mythical note")}
+                </Typography>
+              )}
               <FormControlLabel
                 label={t("ranking.scenario.include unevolved")}
                 control={
