@@ -19,37 +19,31 @@ import {
   validateUpstreamPokemonIcons,
 } from "./upstreamPokemonIcons";
 
-const pendingNames = ["Riolu (Holiday)", "Snom", "Frosmoth"];
+const holidayNames = ["Riolu (Holiday)", "Snom", "Frosmoth"];
 beforeEach(() =>
   applyUpstreamDataPack(validateUpstreamDataPack(pokemon, event), "bundled", 0),
 );
-it("excludes the three real announcement placeholders without losing confirmed Pokemon or the event", async () => {
+it.each(
+  holidayNames,
+)("ranks confirmed %s using the upstream calculator", async (pokemonName) => {
   const pack = validateUpstreamDataPack(pokemon, event);
-  expect(pack.issues).toEqual(
-    pendingNames.map((name) => ({
-      kind: "pokemon",
-      name,
-      reason: "unsupported specialty",
-    })),
-  );
-  for (const name of pendingNames) {
-    expect(pokemon.find((p) => p.name === name)).toMatchObject({
-      specialty: "unknown",
-      skill: "unknown",
-      frequency: 0,
-    });
-    expect(pack.pokemon.some((p) => p.name === name)).toBe(false);
-  }
-  expect(pack.pokemon.some((p) => p.name === "Arcanine (Hisui)")).toBe(true);
+  expect(pack.issues).toEqual([]);
+  const parameter = createStrengthParameter({
+    event: "holiday 2026",
+    level: 0,
+  });
   const result = await calculateRankingScenarioAsync(
-    { ...createRankingScenarioConfig("field"), includeUnevolved: true },
-    createStrengthParameter({ fieldIndex: 0, event: "holiday 2026" }),
-    { strengthCalculator: () => ({ ingredients: [], berryTotalStrength: 10 }) },
+    { ...createRankingScenarioConfig("ingredients"), pokemonName },
+    parameter,
   );
   expect(result.entries.length).toBeGreaterThan(0);
-  expect(
-    result.entries.some((e) => pendingNames.includes(e.iv.pokemonName)),
-  ).toBe(false);
+  expect(result.exclusions).toEqual([]);
+  for (const entry of result.entries) {
+    const official = new PokemonStrength(entry.iv, parameter).calculate();
+    expect(entry.value).toBe(official.ingStrength);
+    expect(entry.value).toBeGreaterThan(0);
+    expect(official.skillCount).toBeGreaterThan(0);
+  }
 });
 it("accepts holiday dates and applies ice bonuses through the official calculator", () => {
   const pack = validateUpstreamDataPack(pokemon, event);
@@ -109,7 +103,7 @@ it("accepts holiday dates and applies ice bonuses through the official calculato
       .skillCount ?? 0,
   );
 });
-it("includes announced names and both icon palettes without accepting placeholder calculations", () => {
+it("includes the new Pokémon names and both icon palettes", () => {
   const parsed = decodeUpstreamPokemonIconSource(
     readFileSync(
       "vendor/pokesleep-tool/src/ui/IvCalc/PokemonIconData.ts",
@@ -131,7 +125,7 @@ it("includes announced names and both icon palettes without accepting placeholde
         "utf8",
       ),
     );
-    for (const name of pendingNames)
+    for (const name of holidayNames)
       expect(typeof names.pokemons[name]).toBe("string");
   }
 });
