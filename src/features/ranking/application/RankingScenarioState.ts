@@ -26,6 +26,7 @@ export const rankingScenarioPurposes: readonly RankingScenarioPurpose[] = [
   "ingredient",
   "skill",
   "field",
+  "all",
 ];
 export { rankingScenarioMetrics };
 
@@ -46,6 +47,7 @@ export function createRankingScenarioConfig(
     nature: new Nature("Bashful"),
     subSkills: new SubSkillList(),
     ingredientPattern: "ABC",
+    ...(purpose === "all" ? { ingredientSelection: "same" as const } : {}),
     mythical: "exclude",
     includeUnevolved: false,
   };
@@ -88,8 +90,13 @@ export function normalizeRankingScenarioConfig(
   result.mythIng3 = member(input.mythIng3, IngredientNames);
   result.ingredientPattern =
     member(input.ingredientPattern, IngredientTypes) ?? "ABC";
+  if (purpose === "all")
+    result.ingredientSelection =
+      member(input.ingredientSelection, ["same", "all"] as const) ?? "same";
   result.mythical =
     member(input.mythical, ["exclude", "same", "all"] as const) ?? "exclude";
+  if (purpose === "all" && result.mythical !== "exclude")
+    result.mythical = "all";
   result.includeUnevolved = input.includeUnevolved === true;
   if (
     typeof input.level === "number" &&
@@ -172,6 +179,7 @@ export function createRankingScenarioSettings(): RankingScenarioSettings {
       ingredient: createRankingScenarioConfig("ingredient"),
       skill: createRankingScenarioConfig("skill"),
       field: createRankingScenarioConfig("field"),
+      all: createRankingScenarioConfig("all"),
     },
   };
 }

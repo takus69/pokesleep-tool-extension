@@ -660,3 +660,91 @@ describe("execution contract", () => {
     ).rejects.toMatchObject({ name: "AbortError" });
   });
 });
+
+describe("all Pokemon comparison", () => {
+  test.each([
+    "berryStrength",
+    "ingredientStrength",
+    "skillCount",
+    "totalStrength",
+  ] as const)("compares every type with fixed conditions for %s", async (target) => {
+    const result = await calculateRankingScenarioAsync(
+      config({
+        purpose: "all",
+        target,
+        ingredientSelection: "same",
+        berry: "normal",
+        ingredient: "apple",
+        skill: "Charge Strength S",
+        ribbon: 2,
+      }),
+      environment,
+      fast,
+    );
+    expect(
+      new Set(result.entries.map((e) => e.iv.pokemon.type)).size,
+    ).toBeGreaterThan(1);
+    expect(
+      result.entries.every(
+        (e) =>
+          e.ingredientKey === "AAA" &&
+          e.iv.level === 60 &&
+          e.iv.ribbon === 2 &&
+          e.iv.nature.name === "Serious" &&
+          e.value === 10,
+      ),
+    ).toBe(true);
+    expect(
+      result.entries.every(
+        (e) => !e.iv.pokemon.mythIng && e.iv.pokemon.isFullyEvolved,
+      ),
+    ).toBe(true);
+  });
+  test("applies the common pattern selector to normal and mythical Pokemon", async () => {
+    const same = await calculateRankingScenarioAsync(
+      config({
+        purpose: "all",
+        target: "ingredientStrength",
+        ingredientSelection: "same",
+        mythical: "all",
+        includeUnevolved: true,
+      }),
+      environment,
+      fast,
+    );
+    const all = await calculateRankingScenarioAsync(
+      config({
+        purpose: "all",
+        target: "ingredientStrength",
+        ingredientSelection: "all",
+        mythical: "all",
+        includeUnevolved: true,
+      }),
+      environment,
+      fast,
+    );
+    expect(same.entries.some((e) => e.iv.pokemonName === "Bulbasaur")).toBe(
+      true,
+    );
+    expect(same.entries.some((e) => e.iv.pokemon.mythIng)).toBe(true);
+    expect(
+      same.entries
+        .filter((e) => e.iv.pokemon.mythIng)
+        .every((e) => new Set(e.ingredientSlots.map((s) => s.name)).size === 1),
+    ).toBe(true);
+    expect(
+      all.entries.some(
+        (e) => !e.iv.pokemon.mythIng && e.ingredientKey !== "AAA",
+      ),
+    ).toBe(true);
+    expect(
+      all.entries.some(
+        (e) =>
+          e.iv.pokemon.mythIng &&
+          new Set(e.ingredientSlots.map((s) => s.name)).size > 1,
+      ),
+    ).toBe(true);
+    expect(all.entries.length).toBeGreaterThan(same.entries.length);
+    expect(new Set(all.entries.map((e) => e.id)).size).toBe(all.entries.length);
+  });
+});

@@ -1,5 +1,13 @@
 # ストア公開・リリース手順
 
+## 0.4.0公開準備
+
+2026-12-23、利用者より申請まで進めたいとの指示を受領。全ポケモン比較 #121 と新ポケモン・ホリデー対応 #123 をPR #124に統合。候補f7f0aaf、固定上流b5ef00fdb1a04dfc30dc9a810b9673d915e0008b。個別版c84ca8c・b342d9bの利用者受入は記録済み。2026-12-23、利用者から統合版のChrome／Edge受入完了とリリース準備の指示を受領。受入対象は統合コードf7f0aaf、文書を含む先端fc79754。
+
+統合版のnpm run verify成功（38ファイル・334テスト、型検査、lint、ライセンス、ストア素材、本番ビルド）。content.js SHA-256はa83d9a5242eed4b3c8a05bbce0cd1e7b40bb271c37cb999fe68aa37ddc18804c。以降の文書更新は配布コードへ影響しない。
+
+提出説明はdocs/store-listing.mdの0.4.0欄、タグ・共通ZIP・申請・公開確認は[Issue #125](https://github.com/takus69/pokesleep-tool-extension/issues/125)で追跡。リリースPRはCloses #121、Closes #123、Refs #125を記載する。正式ZIPは受入済みmain commitから作成する。
+
 ## 0.3.5公開準備
 
 2026-12-09、利用者から手動確認・PRレビュー完了の回答とPR #117のマージ、公開準備の指示を受領。受入対象c353e5d、develop ca52247。i18next 26.3.4、Vitest 4.1.12、Vite 6.4.6と間接依存の監査修正。固定上流は072c27baae610db4abda773a28ed12f144efdf47、追加権限なし。
