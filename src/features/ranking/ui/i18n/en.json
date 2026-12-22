@@ -74,6 +74,10 @@
       }
     },
     "scenario": {
+      "purpose all": "Compare all Pokémon",
+      "mythical include": "Include",
+      "ingredient selection same": "AAA only",
+      "ingredient selection all": "All patterns",
       "purpose": "Purpose",
       "purpose traits": "Compare sub skills and natures",
       "purpose ingredients": "Compare ingredient configurations",

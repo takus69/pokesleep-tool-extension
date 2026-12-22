@@ -129,3 +129,42 @@ it("includes the new Pokémon names and both icon palettes", () => {
       expect(typeof names.pokemons[name]).toBe("string");
   }
 });
+
+it.each([
+  "berryStrength",
+  "ingredientStrength",
+  "skillCount",
+  "totalStrength",
+] as const)("includes all three new Pokemon in the all-Pokemon %s ranking", async (target) => {
+  const parameter = createStrengthParameter({
+    event: "holiday 2026",
+    level: 0,
+    fieldIndex: 0,
+  });
+  const result = await calculateRankingScenarioAsync(
+    {
+      ...createRankingScenarioConfig("all"),
+      target,
+      includeUnevolved: true,
+      ingredientSelection: "same",
+    },
+    parameter,
+  );
+  for (const pokemonName of holidayNames) {
+    const entry = result.entries.find(
+      (item) => item.iv.pokemonName === pokemonName,
+    );
+    expect(entry, pokemonName).toBeDefined();
+    if (!entry)
+      throw new Error("New Pokemon missing from the combined ranking");
+    const official = new PokemonStrength(entry.iv, parameter).calculate();
+    const values = {
+      berryStrength: official.berryTotalStrength,
+      ingredientStrength: official.ingStrength,
+      skillCount: official.skillCount,
+      totalStrength: official.totalStrength,
+    };
+    expect(entry.value).toBe(values[target]);
+    expect(entry.ingredientKey).toBe("AAA");
+  }
+});
