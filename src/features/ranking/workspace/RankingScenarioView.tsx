@@ -24,6 +24,7 @@ import { useTranslation } from "react-i18next";
 import type { RankingScenarioStorage } from "../application/RankingScenarioPersistence";
 import { rankingScenarioPurposes } from "../application/RankingScenarioState";
 import {
+  isSpMetric,
   type RankingScenarioConfig,
   type RankingScenarioMetric,
   type RankingScenarioPurpose,
@@ -56,6 +57,10 @@ const metricKeys: Record<RankingScenarioMetric, string> = {
   berryStrength: "ranking target berry strength",
   skillCount: "ranking target skill count",
   totalStrength: "ranking target total strength",
+  sp: "ranking target sp",
+  berrySp: "ranking target berry sp",
+  ingredientSp: "ranking target ingredient sp",
+  skillSp: "ranking target skill sp",
 };
 
 const metricNoteKeys: Partial<Record<RankingScenarioMetric, string>> = {
@@ -148,7 +153,9 @@ export default function RankingScenarioView({
   );
   const data = useUpstreamDataRefresh();
   const config = ranking.currentConfig;
-  const metricNoteKey = metricNoteKeys[config.target];
+  const metricNoteKey = isSpMetric(config.target)
+    ? "metric note sp"
+    : metricNoteKeys[config.target];
   const update = (patch: Partial<RankingScenarioConfig>) =>
     ranking.setConfig({ ...config, ...patch });
   const validation = validateRankingScenario(config, state.parameter);
@@ -400,6 +407,7 @@ export default function RankingScenarioView({
             stale={ranking.stale}
             dataStale={ranking.dataStale}
             metricLabel={metricLabel(ranking.snapshot.config)}
+            metric={ranking.snapshot.config.target}
             environment={ranking.snapshot.environment}
             isPartial={ranking.status === "running"}
             onAddComparison={onAddComparison}

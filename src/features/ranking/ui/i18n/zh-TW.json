@@ -6,6 +6,11 @@
       "browser title": "寶可夢性能排行榜｜Pokémon Sleep 個體值計算器"
     },
     "ingredientRanking": {
+      "ranking target sp": "SP",
+      "ranking target berry sp": "樹果SP",
+      "ranking target ingredient sp": "食材SP",
+      "ranking target skill sp": "技能SP",
+
       "ranking mode": "排名模式",
       "trait ranking": "培育條件排名",
       "cross pokemon ranking": "寶可夢綜合排名",
@@ -74,6 +79,7 @@
       }
     },
     "scenario": {
+      "metric note sp": "SP不受場地、活動等能量計算環境加成影響。食材SP包含所有食材。",
       "purpose all": "比較所有寶可夢",
       "mythical include": "包含",
       "ingredient selection same": "僅AAA",

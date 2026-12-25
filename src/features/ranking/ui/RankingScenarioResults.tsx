@@ -19,8 +19,10 @@ import type {
   RankingScenarioEntry,
   RankingScenarioEvaluation,
   RankingScenarioGroup,
+  RankingScenarioMetric,
   RankingScenarioResult,
 } from "../domain/RankingScenario";
+import { isSpMetric } from "../domain/RankingScenario";
 import {
   IngredientCountIcon,
   PokemonIcon,
@@ -40,6 +42,7 @@ interface RankingScenarioResultsProps {
   stale: boolean;
   dataStale?: boolean;
   metricLabel: string;
+  metric?: RankingScenarioMetric;
   environment: StrengthParameter;
   isPartial?: boolean;
   onAddComparison: () => void;
@@ -141,6 +144,7 @@ function RankingScenarioResults({
   stale,
   dataStale = false,
   metricLabel,
+  metric,
   environment,
   isPartial = false,
   onAddComparison,
@@ -167,8 +171,12 @@ function RankingScenarioResults({
     [result.groups, comparison],
   );
   const formatter = React.useMemo(
-    () => new Intl.NumberFormat(i18n.language, { maximumFractionDigits: 2 }),
-    [i18n.language],
+    () =>
+      new Intl.NumberFormat(i18n.language, {
+        maximumFractionDigits:
+          metric === "sp" ? 0 : metric?.endsWith("Sp") ? 1 : 2,
+      }),
+    [i18n.language, metric],
   );
   const pageCount = isPartial
     ? 1
@@ -237,6 +245,9 @@ function RankingScenarioResults({
           </Button>
         )}
       </Stack>
+      {metric && isSpMetric(metric) && (
+        <Alert severity="info">{t("ranking.scenario.metric note sp")}</Alert>
+      )}
       {comparisonIv && (
         <Box
           sx={{

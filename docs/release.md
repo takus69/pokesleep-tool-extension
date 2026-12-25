@@ -1,5 +1,15 @@
 # ストア公開・リリース手順
 
+## 0.5.0公開準備
+
+2026-12-25、利用者よりChrome／Edge両方の確認OKとPR #128のマージ、0.5.0リリース準備の指示を受領。受入対象は8888c5480954ac3ceedda06758c777de693f9176、develop反映はf2fe068675ed1bcc0c07bf2e0a2170704f229e85。二重タブは開発版2件の同時有効化によるもので、片方を無効にして解消し、コード修正は追加していない。
+
+全7目的に総合SP、関連する目的にきのみSP・食材SP・スキルSPを追加する。固定上流はb5ef00fdb1a04dfc30dc9a810b9673d915e0008b。権限・依存パッケージの変更なし。公式PokemonRpの4値をそのまま使用し、フィールドやイベント等のエナジー補正は加えない。
+
+受入版はnpm run verify（41ファイル・349テスト）とGitHub Verify #110成功。受入content.js SHA-256はcda09c3af6db2cdcb112cc4e78bcfb4c74efd1d0ff12daaab0c638e729238ffc。準備ブランチでrelease:prepare成功（349テスト）、固定上流JSONの同期による内容差分なし、再ビルドのcontent.jsも受入ハッシュと一致した。配布依存のnpm audit --omit=devは指摘0件。以降の受入記録・提出文案の変更は文書のみ。
+
+提出説明はdocs/store-listing.mdの0.5.0欄。タグ・両ストア共通ZIP・提出・公開確認は[Issue #129](https://github.com/takus69/pokesleep-tool-extension/issues/129)で追跡する。develop→mainのリリースPRにはCloses #127、Refs #129を記載する。正式な注釈付きv0.5.0タグとZIPは、レビュー済みリリースPRがmainへマージされた後、その正確なcommitから作成する。ストア公開確認まではREADMEの公開中版を変更しない。
+
 ## 0.4.0公開準備
 
 2026-12-23、利用者より申請まで進めたいとの指示を受領。全ポケモン比較 #121 と新ポケモン・ホリデー対応 #123 をPR #124に統合。候補f7f0aaf、固定上流b5ef00fdb1a04dfc30dc9a810b9673d915e0008b。個別版c84ca8c・b342d9bの利用者受入は記録済み。2026-12-23、利用者から統合版のChrome／Edge受入完了とリリース準備の指示を受領。受入対象は統合コードf7f0aaf、文書を含む先端fc79754。

@@ -16,6 +16,10 @@ export const metricLabels: Record<RankingScenarioMetric, string> = {
   berryStrength: "きのみエナジー",
   skillCount: "スキル期待発動回数",
   totalStrength: "合計エナジー",
+  sp: "SP",
+  berrySp: "きのみSP",
+  ingredientSp: "食材SP",
+  skillSp: "スキルSP",
 };
 
 export const reasonLabels: Record<string, string> = {
