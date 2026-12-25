@@ -1,5 +1,16 @@
 # ストア公開・リリース手順
 
+## 0.5.0公開の記録
+
+2026-12-25、利用者よりChrome Web Store・Microsoft Edge Add-onsへの提出と公開完了の報告を受領。日付は報告受領日。ストア掲載版の独立確認、ストア版の起動・更新配信の追加確認は未記録。公開作業は[Issue #129](https://github.com/takus69/pokesleep-tool-extension/issues/129)で追跡。
+
+- リリースPR: [#131](https://github.com/takus69/pokesleep-tool-extension/pull/131)
+- 注釈付きタグ: v0.5.0、main commit: 517a2a5b9fc28db65e1c9c19e346d37b1425f70e
+- 両ストア共通ZIP: pokesleep-tool-extension-v0.5.0.zip（554198 bytes）
+- ZIP SHA-256: eb4cb23221406dc270b9b0a7897a67a23105d8228e1a38484fd343bf7dce255c
+- 固定上流: b5ef00fdb1a04dfc30dc9a810b9673d915e0008b
+- タグからのクリーンビルド、ZIP全10ファイル・ライセンス照合済み。GitHub Releaseへの添付は未実施。
+
 ## 0.5.0公開準備
 
 2026-12-25、利用者よりChrome／Edge両方の確認OKとPR #128のマージ、0.5.0リリース準備の指示を受領。受入対象は8888c5480954ac3ceedda06758c777de693f9176、develop反映はf2fe068675ed1bcc0c07bf2e0a2170704f229e85。二重タブは開発版2件の同時有効化によるもので、片方を無効にして解消し、コード修正は追加していない。
