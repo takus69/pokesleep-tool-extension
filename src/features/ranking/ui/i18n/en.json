@@ -6,6 +6,11 @@
       "browser title": "Pokémon Performance Ranking | IV Calculator for Pokémon Sleep"
     },
     "ingredientRanking": {
+      "ranking target sp": "SP",
+      "ranking target berry sp": "Berry SP",
+      "ranking target ingredient sp": "Ingredient SP",
+      "ranking target skill sp": "Skill SP",
+
       "ranking mode": "Ranking mode",
       "trait ranking": "Training-condition ranking",
       "cross pokemon ranking": "Cross-Pokémon ranking",
@@ -74,6 +79,7 @@
       }
     },
     "scenario": {
+      "metric note sp": "SP does not include field, event, or other energy environment bonuses. Ingredient SP includes all ingredients.",
       "purpose all": "Compare all Pokémon",
       "mythical include": "Include",
       "ingredient selection same": "AAA only",

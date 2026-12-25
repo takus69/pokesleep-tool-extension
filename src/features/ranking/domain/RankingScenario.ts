@@ -18,6 +18,7 @@ import {
 } from "@upstream/util/PokemonStrength";
 import SubSkillList from "@upstream/util/SubSkillList";
 import { calculateUpstreamPokemonStrength } from "../../../domain/UpstreamPokemonCalculation";
+import { calculateUpstreamPokemonSp } from "../../../domain/UpstreamPokemonSpCalculation";
 import {
   generateIngredientRankingSubSkillCombinations,
   generateMythicalPatterns,
@@ -43,7 +44,11 @@ export type RankingScenarioMetric =
   | "ingredientStrength"
   | "berryStrength"
   | "skillCount"
-  | "totalStrength";
+  | "totalStrength"
+  | "sp"
+  | "berrySp"
+  | "ingredientSp"
+  | "skillSp";
 export type RankingScenarioReason =
   | "missingPokemon"
   | "missingIngredient"
@@ -129,14 +134,43 @@ export const rankingScenarioMetrics: Record<
     "berryStrength",
     "skillCount",
     "totalStrength",
+    "berrySp",
+    "ingredientSp",
+    "skillSp",
+    "sp",
   ],
-  ingredients: ["ingredientStrength"],
-  berry: ["berryStrength", "totalStrength"],
-  ingredient: ["specificIngredientCount", "ingredientStrength"],
-  skill: ["skillCount"],
-  field: ["berryStrength", "totalStrength"],
-  all: ["berryStrength", "ingredientStrength", "skillCount", "totalStrength"],
+  ingredients: ["ingredientStrength", "ingredientSp", "sp"],
+  berry: ["berryStrength", "totalStrength", "berrySp", "sp"],
+  ingredient: [
+    "specificIngredientCount",
+    "ingredientStrength",
+    "ingredientSp",
+    "sp",
+  ],
+  skill: ["skillCount", "skillSp", "sp"],
+  field: ["berryStrength", "totalStrength", "berrySp", "sp"],
+  all: [
+    "berryStrength",
+    "ingredientStrength",
+    "skillCount",
+    "totalStrength",
+    "berrySp",
+    "ingredientSp",
+    "skillSp",
+    "sp",
+  ],
 };
+
+export function isSpMetric(
+  target: RankingScenarioMetric,
+): target is "sp" | "berrySp" | "ingredientSp" | "skillSp" {
+  return (
+    target === "sp" ||
+    target === "berrySp" ||
+    target === "ingredientSp" ||
+    target === "skillSp"
+  );
+}
 
 /** Preserve the shared environment while disabling legacy individual transforms. */
 export function createRankingEnvironment(
@@ -218,6 +252,12 @@ export function evaluateRankingComparison(
       config.ingredient === undefined
     )
       return { status: "uncalculable", reason: "missingIngredient" };
+    if (isSpMetric(config.target)) {
+      const value = calculateUpstreamPokemonSp(iv)[config.target];
+      if (evaluateNumericRankingValue(value) === null)
+        return { status: "uncalculable", reason: "invalidValue" };
+      return { status: value > 0 ? "positive" : "zero", value };
+    }
     const parameter = createRankingEnvironment(environment);
     const result = (calculator ?? calculateUpstreamPokemonStrength)(
       iv,
@@ -353,6 +393,7 @@ function* generateCandidates(
           config.purpose === "ingredient" &&
           !unlockedSlots(iv).some((s) => s.name === config.ingredient) &&
           !(
+            !isSpMetric(config.target) &&
             environment.period > 0 &&
             getEventBonusIfTarget(
               environment.event,
@@ -375,6 +416,7 @@ function* generateCandidates(
           if (!compatible(pokemon, nature)) continue;
           for (const combination of generateIngredientRankingSubSkillCombinations(
             config.level,
+            isSpMetric(config.target),
           )) {
             yield {
               iv: iv.clone({ nature, subSkills: combination.subSkills }),
@@ -477,7 +519,9 @@ export async function calculateRankingScenarioAsync(
     }
     // Only trait enumeration has equal effect signatures; species and pattern are fixed.
     const cacheKey =
-      config.purpose === "traits" && options.strengthCalculator === undefined
+      config.purpose === "traits" &&
+      !isSpMetric(config.target) &&
+      options.strengthCalculator === undefined
         ? getIngredientCalculationCacheKey(iv.nature, iv.activeSubSkills)
         : undefined;
     const evaluation = candidate.reason

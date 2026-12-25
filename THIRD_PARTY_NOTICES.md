@@ -54,6 +54,8 @@ PokémonおよびPokémon Sleepは各権利者の商標・著作物であり、�
 
 自動取込アイコンの出所: 上記公式リポジトリの src/ui/IvCalc/PokemonIconData.ts（main）。同梱版は上記固定commit。MIT表記を継承し、図形・配色のみを非実行データとして抽出・検証する。上流ファイルへの変更はない。
 
+SPランキングは上記固定commitの `src/util/PokemonRp.ts` を変更せず利用し、総合・内訳値を `src/domain/UpstreamPokemonSpCalculation.ts` で射影します。計算式への独自変更はありません。
+
 ## Official upstream MIT license
 
 MIT License

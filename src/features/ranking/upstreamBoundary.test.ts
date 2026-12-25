@@ -42,7 +42,9 @@ describe("ranking upstream UI boundary", () => {
     const violations = sourceFiles(rankingRoot)
       .filter((file) => !/\.test\.[jt]sx?$/.test(file))
       .filter((file) =>
-        /\bnew\s+PokemonStrength\s*\(/.test(fs.readFileSync(file, "utf8")),
+        /\bnew\s+(?:PokemonStrength|PokemonRp)\s*\(/.test(
+          fs.readFileSync(file, "utf8"),
+        ),
       )
       .map((file) => path.relative(rankingRoot, file));
 

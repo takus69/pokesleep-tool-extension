@@ -887,6 +887,7 @@ function getRankingTargetValue(
 
 export function* generateIngredientRankingSubSkillCombinations(
   level: number,
+  includeSpSkills = false,
 ): Generator<SubSkillCombination> {
   const slotCount =
     level < 10
@@ -900,7 +901,7 @@ export function* generateIngredientRankingSubSkillCombinations(
             : level < 80
               ? 4
               : 5;
-  const skills = rankingSubSkills;
+  const skills = includeSpSkills ? SubSkill.allSubSkills : rankingSubSkills;
   const selected: SubSkill[] = [];
   let order = 0;
 

@@ -6,6 +6,11 @@
       "browser title": "宝可梦性能排行榜｜Pokémon Sleep 个体值计算器"
     },
     "ingredientRanking": {
+      "ranking target sp": "SP",
+      "ranking target berry sp": "树果SP",
+      "ranking target ingredient sp": "食材SP",
+      "ranking target skill sp": "技能SP",
+
       "ranking mode": "排名模式",
       "trait ranking": "培养条件排名",
       "cross pokemon ranking": "宝可梦综合排名",
@@ -74,6 +79,7 @@
       }
     },
     "scenario": {
+      "metric note sp": "SP不受场地、活动等能量计算环境加成影响。食材SP包含所有食材。",
       "purpose all": "比较所有宝可梦",
       "mythical include": "包含",
       "ingredient selection same": "仅AAA",
