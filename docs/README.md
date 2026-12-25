@@ -8,6 +8,8 @@
 
 ## 設計
 
+- [SPランキング（0.5.0）](design/sp-ranking.md)
+
 - [アーキテクチャ](architecture.md)
 - [元ツール連携・互換性仕様](upstream-integration.md)
 - [ホリデー2026・新ポケモン取り込み準備](design/upstream-holiday-2026.md)

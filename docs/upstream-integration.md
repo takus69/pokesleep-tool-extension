@@ -71,6 +71,10 @@
 
 元ツールのReact画面部品へのimportは `src/features/ranking/upstreamUi.ts`、保存処理を持つ状態reducerへのimportは `src/integration/upstreamIvState.ts` に集約します。機能コードから上流UI内部パスを直接importしないことを契約テストで検証します。DOM検出、タブ操作、表示退避、再描画監視、元ツール画面への遷移は `src/integration` に配置し、ランキングUIには型付きの操作だけを公開します。保存形式の知識もランキング条件の保存キーを除いて `src/integration` に置きます。
 
+### SP計算境界（0.5.0）
+
+`PokemonSpCalculationPort` と `UpstreamPokemonSpCalculation` から固定公式 `PokemonRp.calculate()` の4数値を返す。個体だけを入力とし、エナジーの計算環境を渡さない。候補生成・順位付け・指標選択はランキングdomainが担う。契約テストで公式値との一致を確認する。
+
 ### ランキング詳細画面の上流UI境界
 
 ランキングの個体詳細では、固定した公式版の `RpView`、`StrengthBerryIngSkillView`、`RatingView` を継続利用します。拡張側で同等の計算結果画面を複製しません。上流UIのimportは `upstreamUi.ts` を通し、個体と計算条件のスナップショットから作るプレビュー状態は `src/features/ranking/ui/RankingDetailPreviewState.ts` に閉じ込めます。プレビューは空のボックスを持ち、ボックス変更actionは受け付けません。上流の保存処理付き `ivStateReducer` はこのプレビューに接続しないため、詳細の閲覧・操作だけで元ツールの作業状態やボックスを保存しません。

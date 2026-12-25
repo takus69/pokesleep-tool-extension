@@ -6,6 +6,11 @@
       "browser title": "ポケモン性能ランキング｜個体値計算機 for ポケモンスリープ"
     },
     "ingredientRanking": {
+      "ranking target sp": "SP",
+      "ranking target berry sp": "きのみSP",
+      "ranking target ingredient sp": "食材SP",
+      "ranking target skill sp": "スキルSP",
+
       "ranking mode": "ランキングモード",
       "trait ranking": "育成条件ランキング",
       "cross pokemon ranking": "ポケモン横断ランキング",
@@ -74,6 +79,7 @@
       }
     },
     "scenario": {
+      "metric note sp": "SPはフィールド・イベント等の計算環境補正を反映しません。食材SPは全食材分です。",
       "purpose all": "全ポケモンを比較する",
       "mythical include": "含める",
       "ingredient selection same": "AAAのみ",

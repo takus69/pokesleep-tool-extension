@@ -6,6 +6,11 @@
       "browser title": "포켓몬 성능 랭킹｜포켓몬 슬립 개체값 계산기"
     },
     "ingredientRanking": {
+      "ranking target sp": "SP",
+      "ranking target berry sp": "나무열매 SP",
+      "ranking target ingredient sp": "식재료 SP",
+      "ranking target skill sp": "스킬 SP",
+
       "ranking mode": "랭킹 모드",
       "trait ranking": "육성 조건 랭킹",
       "cross pokemon ranking": "포켓몬 통합 랭킹",
@@ -74,6 +79,7 @@
       }
     },
     "scenario": {
+      "metric note sp": "SP에는 필드·이벤트 등의 에너지 계산 환경 보정이 반영되지 않습니다. 식재료 SP는 모든 식재료를 포함합니다.",
       "purpose all": "모든 포켓몬 비교",
       "mythical include": "포함",
       "ingredient selection same": "AAA만",
